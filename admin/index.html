@@ -77,10 +77,10 @@ input,select{border-radius:10px}
  html,body{width:100%;height:auto!important;background:#fff!important;margin:0!important;padding:0!important}
  body *{visibility:hidden!important}
  #qrprint,#qrprint *{visibility:visible!important}
- #qrprint{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;display:grid!important;grid-template-columns:repeat(12,.58in)!important;grid-auto-rows:.62in!important;column-gap:.06in!important;row-gap:.07in!important;justify-content:center!important;align-content:start!important}
- .qritem{width:.58in!important;height:.62in!important;min-width:0!important;padding:.025in!important;border:0!important;border-radius:0!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;overflow:hidden!important}
- .qritem img{width:.5in!important;height:.5in!important;max-width:none!important;margin:0 auto .015in!important;object-fit:contain!important}
- .qritem b{font-size:8px!important;line-height:1!important;font-weight:600!important;color:#000!important;max-height:.12in!important;overflow:hidden!important}
+ #qrprint{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;display:grid!important;grid-template-columns:repeat(12,.58in)!important;grid-auto-rows:.75in!important;column-gap:.06in!important;row-gap:.07in!important;justify-content:center!important;align-content:start!important}
+ .qritem{width:.58in!important;height:.75in!important;min-width:0!important;padding:.025in!important;border:0!important;border-radius:0!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;overflow:visible!important}
+ .qritem img{width:.5in!important;height:.5in!important;flex:0 0 .5in!important;max-width:none!important;margin:0 auto .015in!important;object-fit:contain!important}
+ .qritem b{display:block!important;width:100%!important;font-size:6.5px!important;line-height:1.08!important;font-weight:600!important;color:#000!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;max-height:.22in!important;overflow:visible!important}
  .qritem small{display:none!important}
 }
 
@@ -202,9 +202,11 @@ function showVerifyPopup(message){
  popup.classList.add('show');
 }
 function closeVerifyPopup(){$('verifyPopup')?.classList.remove('show')}
-$('verifyPopupX')?.addEventListener('click',closeVerifyPopup);
-$('verifyPopupClose')?.addEventListener('click',closeVerifyPopup);
-$('verifyPopup')?.addEventListener('click',e=>{if(e.target===$('verifyPopup'))closeVerifyPopup()});
+// Delegate popup events because popup markup is placed after this script.
+document.addEventListener('click',e=>{
+ if(e.target.closest('#verifyPopupX,#verifyPopupClose'))closeVerifyPopup();
+ if(e.target.id==='verifyPopup')closeVerifyPopup();
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVerifyPopup()});
 
 async function verify(raw){if(busy)return;busy=true;try{const mechanicName=$('mechanic').value;let token=raw;try{const u=new URL(raw);token=u.searchParams.get('qr')||u.searchParams.get('token')||raw}catch{}msg('smsg',true,'QR scanned — verifying, please wait 2 seconds...');await wait(2000);const d=await api('/api/verify','POST',{token,mechanicName});msg('smsg',true,'SUCCESSFUL — '+d.scan.product+' | '+d.scan.mechanic+' | Reward Rs. '+d.scan.reward);playSuccessSound();await load();await loadHistory()}catch(e){msg('smsg',false,e.message);showVerifyPopup(e.message)}finally{busy=false}}
