@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.siddiquiautos.lubeupadmin",
+        "sha256_cert_fingerprints": ["BA:E0:76:A4:FC:DE:6C:27:94:B8:DC:02:F0:F3:69:0E:55:B8:0A:D3:B0:6B:D3:34:BC:12:D2:00:6F:36:42:9E"]
+      }
+    }]
