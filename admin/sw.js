@@ -1,5 +1,12 @@
-const CACHE_NAME = "lube-up-admin-v1";
-const APP_SHELL = ["/admin/", "/admin/index.html", "/admin/manifest.webmanifest", "/admin/icons/icon.svg"];
+const CACHE_NAME = "lube-up-admin-v2";
+const APP_SHELL = [
+  "/admin/",
+  "/admin/index.html",
+  "/admin/manifest.webmanifest",
+  "/admin/icons/icon.svg",
+  "/admin/icons/icon-192.png",
+  "/admin/icons/icon-512.png"
+];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
