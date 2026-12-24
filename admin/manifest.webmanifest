@@ -1,0 +1,20 @@
+{
+  "id": "/admin/",
+  "name": "LUBE UP Admin",
+  "short_name": "LUBE UP",
+  "description": "LUBE UP QR verification and administration portal.",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7fc",
+  "theme_color": "#0b1730",
+  "icons": [
+    {
+      "src": "/admin/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
