@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0b1730"/>
+  <path d="M256 58c-18 0-32 14-32 32v40h64V90c0-18-14-32-32-32z" fill="#f5b82e"/>
+  <path d="M150 145h212l-20 238c-2 28-25 49-53 49h-66c-28 0-51-21-53-49l-20-238z" fill="#fff"/>
+  <path d="M174 260h164l-10 123c-1 15-13 26-28 26h-88c-15 0-27-11-28-26l-10-123z" fill="#f5b82e"/>
+  <text x="256" y="230" font-family="Arial,sans-serif" font-size="46" font-weight="700" text-anchor="middle" fill="#0b1730">LUBE</text>
+  <text x="256" y="312" font-family="Arial,sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#0b1730">UP</text>
+</svg>
