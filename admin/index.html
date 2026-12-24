@@ -205,7 +205,7 @@ async function load(){
  await loadMechanics();
 }
 async function showDashboard(){await load();$('app').classList.remove('hidden');document.querySelector('.login-wrap').classList.add('hidden');await loadHistory()}
-$('adminLoginForm').addEventListener('submit',e=>{e.preventDefault();$('login').click()});
+$('adminLoginForm').addEventListener('submit',e=>e.preventDefault());
 $('login').onclick=async()=>{secret=$('key').value.trim();if(!secret){msg('loginMsg',false,'Please enter your admin password.');return}try{await showDashboard();sessionStorage.setItem('lubeup_admin_key',secret);$('loginMsg').textContent='Admin unlocked.'}catch(e){secret='';sessionStorage.removeItem('lubeup_admin_key');msg('loginMsg',false,e.message)}};
 $('togglePassword').onclick=()=>{const input=$('key');const show=input.type==='password';input.type=show?'text':'password';$('togglePassword').textContent=show?'Hide':'Show';$('togglePassword').setAttribute('aria-label',show?'Hide password':'Show password')};
 async function logout(){await stop();secret='';sessionStorage.removeItem('lubeup_admin_key');$('key').value='';$('key').type='password';$('togglePassword').textContent='Show';$('app').classList.add('hidden');document.querySelector('.login-wrap').classList.remove('hidden');$('loginMsg').textContent='You have been logged out.';window.scrollTo({top:0,behavior:'smooth'})}
