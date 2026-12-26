@@ -281,6 +281,9 @@ body:has(.login-wrap:not(.hidden)){background:#f2f7ff}
 @media(max-width:390px){.login-visual{min-height:335px;padding:23px 21px 16px}.visual-brand{font-size:44px}.login-visual h2{font-size:26px}.visual-description{max-width:250px;font-size:11px}.product-stage{width:42%;height:185px;right:1%;bottom:8px}.product-chip{font-size:7px}.login-panel{padding:25px 22px 19px}.panel-brand{margin-bottom:22px}.login-panel h1{font-size:31px}.panel-intro{margin-bottom:23px}.panel-bottom{font-size:8px}}
 @media(min-width:761px) and (max-height:760px){.login-shell{min-height:650px}.login-visual{padding-top:34px;padding-bottom:28px}.visual-brand{margin-top:18px}.login-visual h2{margin-top:15px}.product-stage{height:205px}.panel-brand{margin-bottom:38px}.panel-intro{margin-bottom:25px}.panel-security{margin-top:22px}}
 
+/* Explicitly respect hidden state on both page roots. */
+.login-wrap.hidden{display:none!important}
+#app.hidden{display:none!important}
 </style></head><body><div class="login-wrap">
   <main class="login-shell">
     <section class="login-visual">
@@ -347,9 +350,8 @@ async function load(){
  if(!d.products.length)$('plist').textContent='No products yet.';
  await loadMechanics();
 }
-async function showDashboard(){await load();$('app').classList.remove('hidden');document.querySelector('.login-wrap').classList.add('hidden');await loadHistory()}
-$('adminLoginForm').addEventListener('submit',e=>{e.preventDefault();$('login').click()});
-$('login').onclick=async()=>{secret=$('key').value.trim();if(!secret){msg('loginMsg',false,'Please enter your admin password.');return}try{await showDashboard();sessionStorage.setItem('lubeup_admin_key',secret);$('loginMsg').textContent='Admin unlocked.'}catch(e){secret='';sessionStorage.removeItem('lubeup_admin_key');msg('loginMsg',false,e.message)}};
+async function showDashboard(){await load();await loadHistory();document.querySelector('.login-wrap').classList.add('hidden');$('app').classList.remove('hidden')}
+$('adminLoginForm').addEventListener('submit',async e=>{e.preventDefault();secret=$('key').value.trim();if(!secret){msg('loginMsg',false,'Please enter your admin password.');return}const button=$('login');button.disabled=true;button.textContent='Signing in...';try{await showDashboard();sessionStorage.setItem('lubeup_admin_key',secret)}catch(e){secret='';sessionStorage.removeItem('lubeup_admin_key');msg('loginMsg',false,e.message)}finally{button.disabled=false;button.innerHTML='<span>Sign in to dashboard</span><b aria-hidden="true">→</b>'}});
 $('togglePassword').onclick=()=>{const input=$('key');const show=input.type==='password';input.type=show?'text':'password';$('togglePassword').textContent=show?'Hide':'Show';$('togglePassword').setAttribute('aria-label',show?'Hide password':'Show password')};
 async function logout(){await stop();secret='';sessionStorage.removeItem('lubeup_admin_key');$('key').value='';$('key').type='password';$('togglePassword').textContent='Show';$('app').classList.add('hidden');document.querySelector('.login-wrap').classList.remove('hidden');$('loginMsg').textContent='You have been logged out.';window.scrollTo({top:0,behavior:'smooth'})}
 $('logout').onclick=logout;
