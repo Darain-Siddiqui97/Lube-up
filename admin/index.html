@@ -237,65 +237,87 @@ body:has(.login-wrap:not(.hidden)){background:#f2f7ff}
 @media(max-width:390px){.login-wrap{grid-template-rows:238px auto 220px}.login-art{min-height:238px}.brand-lockup{margin-top:11px}.brand-drop{font-size:29px}.brand-word{font-size:38px}.brand-lubricants{font-size:16px}.brand-portal{font-size:20px}.brand-tagline{font-size:15px}.login-card{width:calc(100% - 24px);padding:10px 13px 13px}.login-card-heading h1{font-size:27px}.login-field{height:52px}.login-bottom-art{min-height:220px}.oil-bottle{height:88%;left:0}.bottom-slogan{font-size:17px;right:3%;bottom:17%}}
 @media(max-height:720px) and (min-width:701px){.login-wrap{padding:12px 3vw}.brand-lockup{margin-top:8px}.brand-drop{font-size:32px}.brand-word{font-size:44px}.brand-tagline{margin-top:5px}.login-card{transform:translateY(10px);padding-top:10px;padding-bottom:12px}.login-shield{height:52px;width:52px}.login-field{height:54px;margin:8px 0}#login{height:54px}.login-bottom-art{height:22%;min-height:150px}}
 
+
+/* LUBE UP premium admin login — responsive, clean product-led layout */
+.login-wrap{max-width:none!important;width:100%!important;min-height:100svh!important;margin:0!important;padding:clamp(14px,3vw,42px)!important;display:grid!important;place-items:center!important;position:relative!important;overflow:hidden!important;background:#071a3b!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important}
+.login-wrap:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 12% 18%,#1259ba 0,transparent 36%),radial-gradient(ellipse at 90% 86%,#0b367a 0,transparent 42%),linear-gradient(135deg,#06152f,#092653 55%,#06152f)!important;border-radius:0!important}
+.login-wrap:after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(120deg,transparent 0 49.7%,#8bbcff 50%,transparent 50.3%);background-size:110px 110px!important;border-radius:0!important}
+.login-shell{position:relative;z-index:1;width:min(1120px,100%);min-height:min(700px,calc(100svh - 48px));display:grid;grid-template-columns:1.04fr .96fr;border:1px solid #ffffff24;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 32px 90px #0008}
+.login-visual{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(30px,5vw,62px);color:#fff;background:linear-gradient(145deg,#0b3c86 0%,#0755bd 48%,#063274 100%)}
+.login-visual:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 80% 55%,#40a3ff55,transparent 32%),linear-gradient(155deg,transparent 52%,#001b4d55 100%)}
+.visual-orbit{position:absolute;z-index:-1;border:1px solid #b9dcff30;border-radius:50%;pointer-events:none}.orbit-one{width:560px;height:560px;right:-240px;top:80px}.orbit-two{width:420px;height:420px;right:-170px;top:150px}
+.visual-topline{display:flex;align-items:center;gap:10px;color:#c5ddff;font-size:10px;font-weight:800;letter-spacing:2px}.brand-drop{color:#ffd52d;font-size:22px;line-height:1;text-shadow:0 2px 10px #ffdb3d66}
+.visual-brand{margin-top:28px;font-size:clamp(48px,6vw,72px);font-weight:950;line-height:.94;letter-spacing:-4px;font-style:italic;text-shadow:0 5px 18px #001c4d55}.visual-brand b{color:#ffd52d}.visual-brand sup{font-size:13px;letter-spacing:0;vertical-align:top}
+.visual-subbrand{margin:9px 0 0 5px;font-size:12px;font-weight:800;letter-spacing:5px;color:#dceaff}
+.visual-rule{display:flex;align-items:center;gap:12px;margin-top:26px;color:#ffd52d;font-size:11px;font-weight:900;letter-spacing:2px}.visual-rule span{width:34px;height:1px;background:#ffd52d88}
+.login-visual h2{margin:24px 0 0;color:#fff;font-size:clamp(29px,3.4vw,43px);line-height:1.14;letter-spacing:-1.2px}.login-visual h2 em{color:#ffda3b;font-style:normal}
+.visual-description{max-width:360px;margin:14px 0 0;color:#d5e6ff;font-size:14px;line-height:1.7}
+.product-stage{position:relative;align-self:center;display:grid;place-items:center;width:min(100%,380px);height:clamp(210px,31vh,290px);margin:auto auto 8px}
+.stage-ring{position:absolute;width:250px;height:250px;max-width:75%;aspect-ratio:1;border:1px solid #c9e3ff35;border-radius:50%;box-shadow:0 0 0 24px #c9e3ff0a,0 0 0 52px #c9e3ff08}
+.stage-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:#50aaff55;filter:blur(45px)}
+.product-stage img{position:relative;z-index:1;width:auto;height:100%;max-width:72%;object-fit:contain;filter:drop-shadow(0 24px 22px #00143d80)}
+.product-chip{position:absolute;z-index:2;right:0;bottom:20px;padding:10px 15px;border:1px solid #ffffff35;border-radius:30px;background:#052b69aa;backdrop-filter:blur(10px);color:#fff;font-size:11px;font-weight:800;letter-spacing:1px}
+.product-chip span{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#ffda31;box-shadow:0 0 10px #ffda31}
+.visual-footer{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;color:#b9d4f8;font-size:9px;font-weight:850;letter-spacing:2px}.visual-footer i{height:1px;flex:1;background:#ffffff35}
+.login-panel{display:flex;flex-direction:column;justify-content:center;padding:clamp(32px,5.5vw,72px);background:linear-gradient(160deg,#fff 0%,#fbfcff 100%);color:#10254b}
+.panel-brand{display:flex;align-items:center;gap:9px;margin-bottom:clamp(40px,7vh,72px);color:#092e6e;font-size:21px;font-weight:950;letter-spacing:-.8px}.panel-brand b{color:#0c63df}.mini-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#ffda35;color:#082c68;font-size:17px;box-shadow:0 5px 12px #e5b90035}
+.panel-eyebrow{color:#0b65dc;font-size:10px;font-weight:900;letter-spacing:2.4px}.login-panel h1{margin:9px 0 0;color:#10254b;font-size:clamp(31px,3.6vw,42px);font-weight:850;letter-spacing:-1.5px}.panel-intro{margin:10px 0 34px;color:#71809a;font-size:14px;line-height:1.6}
+#adminLoginForm{margin:0}.login-panel label{display:block;margin:0 0 9px;color:#344b70;font-size:12px;font-weight:800}
+.login-panel .login-field{height:58px;display:flex;align-items:center;gap:12px;margin:0;padding:0 13px;border:1px solid #dce5f3;border-radius:13px;background:#fff;box-shadow:0 3px 12px #183b7008;transition:border-color .18s,box-shadow .18s}
+.login-panel .login-field:focus-within{border-color:#4489ed;box-shadow:0 0 0 4px #1768f51a}
+.field-icon{display:grid;place-items:center;width:25px;color:#4772ad;font-size:23px}
+.login-panel .login-field input{height:100%;min-width:0;flex:1;padding:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#142b51;font-size:15px}
+.login-panel .login-field input::placeholder{color:#a2aec1}
+.login-panel .password-toggle{height:34px;min-width:54px;margin:0;padding:0 9px;border:1px solid #dbe7f8;border-radius:8px;background:#f0f5ff;color:#1756a8;font-size:11px;font-weight:800;box-shadow:none}
+.login-panel #login{display:flex;align-items:center;justify-content:space-between;width:100%;height:58px;margin:19px 0 0;padding:0 19px;border:0;border-radius:13px;background:linear-gradient(100deg,#0755c5,#0c70f4);color:#fff;font-size:14px;font-weight:850;box-shadow:0 10px 22px #075bd32e;transition:transform .18s,box-shadow .18s}
+.login-panel #login:hover{transform:translateY(-2px);box-shadow:0 13px 25px #075bd344;background:linear-gradient(100deg,#064ab0,#0964df)}
+.login-panel #login b{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#ffffff25;font-size:19px}
+#loginMsg{margin-top:12px}
+.panel-security{display:flex;align-items:center;gap:11px;margin-top:32px;padding:14px 15px;border:1px solid #e6edf7;border-radius:12px;background:#f7faff}
+.security-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e1f7ed;color:#09865a;font-size:15px;font-weight:900}
+.panel-security strong,.panel-security small{display:block}.panel-security strong{color:#31496d;font-size:11px}.panel-security small{margin-top:3px;color:#8794a9;font-size:10px}
+.panel-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:30px;color:#9aa6b8;font-size:9px;font-weight:650}
+@media(max-width:760px){.login-wrap{padding:0!important;display:block!important;background:#071a3b!important}.login-shell{width:100%;min-height:100svh;display:flex;flex-direction:column;border:0;border-radius:0;box-shadow:none}.login-visual{min-height:360px;padding:27px 26px 18px}.visual-topline{font-size:9px}.visual-brand{margin-top:17px;font-size:49px}.visual-subbrand{font-size:10px}.visual-rule{margin-top:18px}.login-visual h2{margin-top:16px;font-size:29px}.visual-description{max-width:290px;margin-top:8px;font-size:12px}.product-stage{position:absolute;right:2%;bottom:8px;width:43%;height:210px;margin:0;opacity:.98}.stage-ring{width:160px}.product-chip{right:0;bottom:4px;padding:7px 10px;font-size:8px}.visual-footer{width:53%;margin-top:auto;font-size:8px;letter-spacing:1.4px}.login-panel{flex:1;padding:30px 27px 22px}.panel-brand{margin-bottom:27px;font-size:18px}.mini-mark{width:30px;height:30px}.panel-eyebrow{font-size:9px}.login-panel h1{font-size:34px}.panel-intro{margin:8px 0 27px;font-size:13px}.login-panel .login-field{height:56px}.login-panel #login{height:56px}.panel-security{margin-top:25px}.panel-bottom{padding-top:26px}}
+@media(max-width:390px){.login-visual{min-height:335px;padding:23px 21px 16px}.visual-brand{font-size:44px}.login-visual h2{font-size:26px}.visual-description{max-width:250px;font-size:11px}.product-stage{width:42%;height:185px;right:1%;bottom:8px}.product-chip{font-size:7px}.login-panel{padding:25px 22px 19px}.panel-brand{margin-bottom:22px}.login-panel h1{font-size:31px}.panel-intro{margin-bottom:23px}.panel-bottom{font-size:8px}}
+@media(min-width:761px) and (max-height:760px){.login-shell{min-height:650px}.login-visual{padding-top:34px;padding-bottom:28px}.visual-brand{margin-top:18px}.login-visual h2{margin-top:15px}.product-stage{height:205px}.panel-brand{margin-bottom:38px}.panel-intro{margin-bottom:25px}.panel-security{margin-top:22px}}
+
 </style></head><body><div class="login-wrap">
-  <div class="login-art" aria-hidden="true">
-    <div class="art-top-glow"></div>
-    <div class="art-diagonal"></div>
-    <svg class="art-motorcycle" viewBox="0 0 420 250" role="img" aria-label="">
-      <defs><linearGradient id="bikeBlue" x2="1" y2="1"><stop stop-color="#72c5ff"/><stop offset="1" stop-color="#0752c7"/></linearGradient></defs>
-      <g fill="none" stroke="#0b347c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
-        <circle cx="94" cy="190" r="43"/><circle cx="326" cy="190" r="43"/>
-        <circle cx="94" cy="190" r="29" stroke="#4aa5f8" stroke-width="3"/><circle cx="326" cy="190" r="29" stroke="#4aa5f8" stroke-width="3"/>
-        <path d="M94 190l74-83 67 83H94l49-58 84 0 38-37 40 10 21 85"/>
-        <path d="M164 105l-22-33 41-8 34 22M228 190l43-82 45 0M278 99l-9-34 52-10 36 12"/>
-        <path d="M267 67l-17-28 65-10 20 16M354 62l42-18M351 67l35 7"/>
-        <path d="M151 109l-27-7-26 20M170 106l-5-29 40-12"/>
-      </g>
-      <path d="M140 100q24-30 68-22l48 22 42 4-21 31-82 1-36 37-35-5-15-32z" fill="url(#bikeBlue)" stroke="#8ccfff" stroke-width="4" opacity=".94"/>
-      <path d="M182 82l-17-28 55-12 26 24-8 25z" fill="#0a2c6b" stroke="#8fcfff" stroke-width="4"/>
-      <path d="M244 99l38-19 40 10-20 19z" fill="#0a2c6b"/>
-      <path d="M286 57l45-15 31 9M337 49l13-22 33-6" stroke="#8fcfff" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M80 190h28m204 0h28" stroke="#c6eaff" stroke-width="4"/>
-    </svg>
-    <div class="brand-lockup">
-      <div class="brand-swoosh"></div><div class="brand-drop">◆</div>
-      <div class="brand-word">LUBE <span>UP</span><sup>®</sup></div>
-      <div class="brand-lubricants">Lubricants</div>
-      <div class="brand-portal">Admin Portal</div>
-      <div class="brand-tagline">Verify. Earn. <b>Keep moving.</b></div>
-    </div>
-  </div>
-  <section class="login-card">
-    <div class="login-card-heading">
-      <div class="login-shield"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3L59 13v20c0 17-12 28-27 36C17 61 5 50 5 33V13z" fill="#0754c8"/><circle cx="32" cy="25" r="9" fill="white"/><path d="M16 51c1-10 7-15 16-15s15 5 16 15" fill="white"/><rect x="42" y="43" width="17" height="17" rx="4" fill="#ffd400"/><path d="M46 43v-4a4.5 4.5 0 019 0v4" fill="none" stroke="#ffd400" stroke-width="4"/></svg></div>
-      <h1>Admin Login</h1><p>Access your LUBE UP dashboard</p>
-    </div>
-    <form id="adminLoginForm" autocomplete="on">
-      <label class="sr-only" for="key">Admin password</label>
-      <div class="login-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm-9 10a9 9 0 0118 0z" fill="currentColor"/></svg><input id="key" type="password" placeholder="Password" autocomplete="current-password" required><button type="button" id="togglePassword" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button></div>
-      <button type="submit" id="login"><span class="login-arrow">⇥</span> Login</button>
-    </form>
-    <div id="loginMsg" aria-live="polite"></div>
-    <div class="login-secure"><span>✓</span> Secure Access</div>
-  </section>
-  <div class="login-bottom-art" aria-hidden="true">
-    <svg class="oil-wave" viewBox="0 0 900 340" preserveAspectRatio="none"><defs><linearGradient id="oilGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff49a"/><stop offset=".25" stop-color="#ffc400"/><stop offset=".6" stop-color="#ff9d00"/><stop offset="1" stop-color="#ffdc39"/></linearGradient></defs><path d="M0 180C150 120 220 245 360 182S590 45 720 120s130 5 180-40v260H0z" fill="url(#oilGold)"/><path d="M0 205C160 150 240 270 380 208S610 75 735 145s120 18 165-15" fill="none" stroke="#fff6b4" stroke-width="9"/><path d="M0 255C180 185 245 305 410 240S650 115 780 180s100 25 120 10v150H0z" fill="#0644b7"/></svg>
-    <svg class="oil-bottle" viewBox="0 0 250 470" role="img" aria-label="Illustrated LUBE UP LUBE 40 700ml bottle">
-      <defs><linearGradient id="bottleBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35a8ff"/><stop offset=".35" stop-color="#0064e9"/><stop offset=".7" stop-color="#003dba"/><stop offset="1" stop-color="#001f78"/></linearGradient><linearGradient id="capRed" x2="0" y2="1"><stop stop-color="#ff4c4c"/><stop offset="1" stop-color="#b90016"/></linearGradient></defs>
-      <rect x="78" y="7" width="95" height="55" rx="10" fill="url(#capRed)" stroke="#870018" stroke-width="4"/><path d="M84 14v40m9-40v40m9-40v40m9-40v40m9-40v40m9-40v40m9-40v40m9-40v40m9-40v40" stroke="#ff9999" stroke-width="3" opacity=".7"/>
-      <path d="M68 58h116v24q44 12 49 61l10 265q2 45-42 48H48q-42-4-39-49l11-265q4-47 48-60z" fill="url(#bottleBlue)" stroke="#063b9c" stroke-width="6"/>
-      <path d="M42 146q5-40 39-47l20-5h53l24 8q27 9 31 41l9 257q1 23-23 26H49q-24-2-23-26z" fill="none" stroke="#61baff" stroke-width="6" opacity=".6"/>
-      <path d="M49 170l74-31 76 31v211q-75 31-150 0z" fill="#071e55" stroke="#d5e9ff" stroke-width="5"/>
-      <path d="M54 177l69-29 70 29v60H54z" fill="#d50019"/>
-      <path d="M124 160c-15 19-15 27 0 34 15-7 15-15 0-34z" fill="#ffd900"/>
-      <text x="124" y="220" fill="white" font-size="23" font-weight="900" text-anchor="middle" font-style="italic">LUBE UP</text>
-      <text x="124" y="276" fill="white" font-size="31" font-weight="900" text-anchor="middle" font-style="italic">LUBE 40</text>
-      <text x="124" y="303" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">HIGH PERFORMANCE</text><text x="124" y="317" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">ENGINE OIL</text>
-      <text x="124" y="345" fill="#ffe000" font-size="15" font-weight="900" text-anchor="middle">SAE:20W50</text><text x="124" y="365" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">API:SF</text>
-      <path d="M57 385h134" stroke="#fff" stroke-width="3"/><text x="124" y="404" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Formulated in UAE</text><text x="178" y="404" fill="#ffdf00" font-size="11" font-weight="900" text-anchor="middle">700ml</text>
-    </svg>
-    <div class="bottom-slogan">Trusted Quality<br>for a <b>Smooth Ride</b></div>
-  </div>
+  <main class="login-shell">
+    <section class="login-visual">
+      <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+      <div class="visual-topline"><span class="brand-drop">◆</span><span>ENGINEERED FOR EVERY RIDE</span></div>
+      <div class="visual-brand">LUBE <b>UP</b><sup>®</sup></div>
+      <div class="visual-subbrand">LUBRICANTS</div>
+      <div class="visual-rule"><span></span> ADMIN PORTAL <span></span></div>
+      <h2>Verify. Earn.<br><em>Keep moving.</em></h2>
+      <p class="visual-description">Your control center for product verification, mechanic rewards and QR management.</p>
+      <div class="product-stage">
+        <div class="stage-ring"></div>
+        <div class="stage-glow"></div>
+        <img src="/lube-up-lube-40.webp" alt="LUBE UP LUBE 40 engine oil, 700ml">
+        <div class="product-chip"><span></span> LUBE 40 · 700ml</div>
+      </div>
+      <div class="visual-footer"><span>TRUSTED QUALITY</span><i></i><span>SMOOTH RIDE</span></div>
+    </section>
+    <section class="login-panel">
+      <div class="panel-brand"><span class="mini-mark">◆</span><span>LUBE <b>UP</b></span></div>
+      <div class="panel-eyebrow">WELCOME BACK</div>
+      <h1>Admin Login</h1>
+      <p class="panel-intro">Sign in to access your LUBE UP dashboard.</p>
+      <form id="adminLoginForm" autocomplete="on">
+        <label for="key">Admin password</label>
+        <div class="login-field">
+          <span class="field-icon" aria-hidden="true">⌑</span>
+          <input id="key" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button type="button" id="togglePassword" class="password-toggle" aria-label="Show password">Show</button>
+        </div>
+        <button type="submit" id="login"><span>Sign in to dashboard</span><b aria-hidden="true">→</b></button>
+      </form>
+      <div id="loginMsg" aria-live="polite"></div>
+      <div class="panel-security"><span class="security-icon">✓</span><span><strong>Secure admin access</strong><small>Your session is protected</small></span></div>
+      <div class="panel-bottom"><span>© LUBE UP Lubricants</span><span>Verify. Earn. Keep moving.</span></div>
+    </section>
+  </main>
 </div>
 <div id="app" class="hidden"><div class="layout"><div class="side-overlay" id="sideOverlay"></div><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">LUBE <span>UP</span></div><small>QR REWARD MANAGEMENT</small></div></div><div class="nav-label">WORKSPACE</div><a class="nav-link active" href="#dashboard" data-section="dashboard"><span class="nav-ico">⌂</span>Dashboard</a><a class="nav-link" href="#verify" data-section="verify"><span class="nav-ico">▣</span>Verify QR</a><a class="nav-link" href="#history" data-section="history"><span class="nav-ico">◷</span>Scan History</a><a class="nav-link" href="#mechanics" data-section="mechanics"><span class="nav-ico">♙</span>Mechanics</a><a class="nav-link" href="#products" data-section="products"><span class="nav-ico">▦</span>Products &amp; Rewards</a><a class="nav-link" href="#generator" data-section="generator"><span class="nav-ico">▧</span>QR Generator</a><div class="side-note"><strong>Rewarding Mechanics</strong><p>Manage bottle verification and product-wise rewards from one place.</p></div></aside><div class="workspace"><header class="topbar"><div class="top-left"><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button><span class="top-title">Lube Up Management Portal</span></div><div class="top-right"><span class="online-dot"></span><span class="online-label">Admin workspace</span><button id="logout" class="logout-button">↪ Logout</button></div></header><main class="content"><div class="page-heading"><div><h1>Admin Dashboard</h1><p>Monitor scans, manage mechanics and control your QR reward system.</p></div><button id="refresh">↻ &nbsp;Refresh data</button></div>
 <section class="card overview-card" id="dashboard"><div class="section-head"><h2>Overview</h2><span class="muted">Live system summary</span></div><div class="stats"><div>Successful scans<strong id="scans">0</strong></div><div>Approved rewards<strong id="rewards">Rs. 0</strong></div><div>Active mechanics<strong id="mechanicCount">0</strong></div><div>Products<strong id="productCount">0</strong></div></div></section>
