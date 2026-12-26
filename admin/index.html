@@ -185,6 +185,25 @@ input,select{border-radius:10px}
 @media(min-width:700px){.login-wrap>.card{max-width:560px!important}.login-brand{min-height:285px;padding-top:38px!important}.login-form-area{width:calc(100% - 64px);padding:27px 28px 19px!important}.login-product{min-height:260px;flex-basis:260px}.login-product img{height:250px!important}}
 @media(max-height:720px){.login-brand{min-height:205px;padding-top:17px!important}.login-brand:after{top:60px}.login-form-area{padding-top:17px!important;padding-bottom:12px!important}.login-product{min-height:185px;flex-basis:185px}.login-product img{height:180px!important}}
 
+
+/* Exact supplied mobile login artwork: keep the reference image unchanged. */
+body:has(.login-wrap:not(.hidden)){background:#f2f7ff}
+.login-wrap{width:min(100%,512px)!important;max-width:512px!important;min-height:0!important;height:auto!important;aspect-ratio:2/3!important;margin:0 auto!important;padding:0!important;display:block!important;overflow:hidden!important;position:relative!important;background:#f2f7ff url('/LUBE%20UP%20Admin%20Login%20Portal.png') center top/100% 100% no-repeat!important}
+.login-wrap>.card{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;overflow:hidden!important}
+.login-brand,.login-lock,.login-form-area h1,.login-subtitle,.login-form-area label,.login-secure,.login-product{display:none!important}
+.login-form-area{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important;background:transparent!important}
+#adminLoginForm{position:static!important;margin:0!important;padding:0!important}
+.login-input-wrap{position:absolute!important;left:13.1%!important;top:47.45%!important;width:73.8%!important;height:5.15%!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+.login-input-icon{display:none!important}
+.login-input-wrap #key{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0 16% 0 17%!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#12346b!important;font-size:clamp(14px,4vw,20px)!important;font-weight:500!important;outline:none!important}
+.login-input-wrap #key::placeholder{color:transparent!important}
+.login-input-wrap #key:focus{border:0!important;box-shadow:none!important}
+#togglePassword{position:absolute!important;right:2%!important;top:0!important;width:12%!important;height:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:transparent!important;font-size:0!important;box-shadow:none!important}
+#login{position:absolute!important;left:13.1%!important;top:53.8%!important;width:73.8%!important;height:5.3%!important;margin:0!important;padding:0!important;border:0!important;border-radius:12px!important;background:transparent!important;color:transparent!important;font-size:0!important;box-shadow:none!important;opacity:0!important;cursor:pointer!important}
+#loginMsg{display:none!important}
+@media(min-width:513px){.login-wrap{margin:0 auto!important}}
+@media(max-width:380px){.login-wrap{width:100%!important}}
+
 </style></head><body><div class="login-wrap">
 <section class="card no-print">
   <header class="login-brand">
@@ -244,7 +263,7 @@ async function load(){
  await loadMechanics();
 }
 async function showDashboard(){await load();$('app').classList.remove('hidden');document.querySelector('.login-wrap').classList.add('hidden');await loadHistory()}
-$('adminLoginForm').addEventListener('submit',e=>e.preventDefault());
+$('adminLoginForm').addEventListener('submit',e=>{e.preventDefault();$('login').click()});
 $('login').onclick=async()=>{secret=$('key').value.trim();if(!secret){msg('loginMsg',false,'Please enter your admin password.');return}try{await showDashboard();sessionStorage.setItem('lubeup_admin_key',secret);$('loginMsg').textContent='Admin unlocked.'}catch(e){secret='';sessionStorage.removeItem('lubeup_admin_key');msg('loginMsg',false,e.message)}};
 $('togglePassword').onclick=()=>{const input=$('key');const show=input.type==='password';input.type=show?'text':'password';$('togglePassword').textContent=show?'Hide':'Show';$('togglePassword').setAttribute('aria-label',show?'Hide password':'Show password')};
 async function logout(){await stop();secret='';sessionStorage.removeItem('lubeup_admin_key');$('key').value='';$('key').type='password';$('togglePassword').textContent='Show';$('app').classList.add('hidden');document.querySelector('.login-wrap').classList.remove('hidden');$('loginMsg').textContent='You have been logged out.';window.scrollTo({top:0,behavior:'smooth'})}
