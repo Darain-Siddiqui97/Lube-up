@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS scans (
   product_id INTEGER NOT NULL REFERENCES products(id),
   mechanic_name TEXT NOT NULL,
   reward_amount_paisa INTEGER NOT NULL,
-  scanned_at TEXT NOT NULL
+  scanned_at TEXT NOT NULL,
+  paid_status TEXT NOT NULL DEFAULT 'unpaid' CHECK (paid_status IN ('unpaid','paid'))
 );
 
 CREATE TABLE IF NOT EXISTS archived_scans (
@@ -39,7 +40,8 @@ CREATE TABLE IF NOT EXISTS archived_scans (
   mechanic_name TEXT NOT NULL,
   product_name TEXT NOT NULL,
   reward_amount_paisa INTEGER NOT NULL,
-  scanned_at TEXT NOT NULL
+  scanned_at TEXT NOT NULL,
+  paid_status TEXT NOT NULL DEFAULT 'unpaid' CHECK (paid_status IN ('unpaid','paid'))
 );
 
 CREATE TABLE IF NOT EXISTS retired_qr_tokens (
