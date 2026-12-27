@@ -5,6 +5,11 @@ export async function onRequest({request,env}){
  if(!env.DB||!env.ADMIN_KEY)return json({ok:false,message:"Database or admin key is not configured."},503);
  if(!authorized(request,env))return json({ok:false,message:"Unauthorized."},401);
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS archived_scans (id INTEGER PRIMARY KEY, mechanic_name TEXT NOT NULL, product_name TEXT NOT NULL, reward_amount_paisa INTEGER NOT NULL, scanned_at TEXT NOT NULL)").run();
+ // Add a persistent payment marker to every individual scan record.
+ const scanCols=await env.DB.prepare("PRAGMA table_info(scans)").all();
+ if(!(scanCols.results||[]).some(c=>c.name==="paid_status"))await env.DB.prepare("ALTER TABLE scans ADD COLUMN paid_status TEXT NOT NULL DEFAULT 'unpaid' CHECK (paid_status IN ('unpaid','paid'))").run();
+ const archivedCols=await env.DB.prepare("PRAGMA table_info(archived_scans)").all();
+ if(!(archivedCols.results||[]).some(c=>c.name==="paid_status"))await env.DB.prepare("ALTER TABLE archived_scans ADD COLUMN paid_status TEXT NOT NULL DEFAULT 'unpaid' CHECK (paid_status IN ('unpaid','paid'))").run();
  if(request.method==="GET"){
   const url=new URL(request.url);
   const limit=Math.min(100,Math.max(1,Number.parseInt(url.searchParams.get("limit")||"100",10)||100));
@@ -18,10 +23,19 @@ export async function onRequest({request,env}){
   if(mechanic){where+=" AND h.mechanic_name LIKE ?";args.push("%"+mechanic+"%");}
   if(from){where+=" AND h.scanned_at >= ?";args.push(from+"T00:00:00");}
   if(to){const end=new Date(to+"T00:00:00Z");end.setUTCDate(end.getUTCDate()+1);where+=" AND h.scanned_at < ?";args.push(end.toISOString().slice(0,10)+"T00:00:00");}
-  const source="(SELECT s.id,s.mechanic_name,p.name AS product_name,s.reward_amount_paisa,s.scanned_at FROM scans s JOIN products p ON p.id=s.product_id UNION ALL SELECT a.id,a.mechanic_name,a.product_name,a.reward_amount_paisa,a.scanned_at FROM archived_scans a)";
+  const source="(SELECT s.id,'scan' AS source,s.mechanic_name,p.name AS product_name,s.reward_amount_paisa,s.scanned_at,s.paid_status FROM scans s JOIN products p ON p.id=s.product_id UNION ALL SELECT a.id,'archived' AS source,a.mechanic_name,a.product_name,a.reward_amount_paisa,a.scanned_at,a.paid_status FROM archived_scans a)";
   const total=await env.DB.prepare("SELECT COUNT(*) AS total FROM "+source+" h"+where).bind(...args).first();
-  const rows=await env.DB.prepare("SELECT h.id,h.mechanic_name,h.product_name,h.reward_amount_paisa,h.scanned_at FROM "+source+" h"+where+" ORDER BY h.scanned_at DESC,h.id DESC LIMIT ? OFFSET ?").bind(...args,limit,offset).all();
+  const rows=await env.DB.prepare("SELECT h.id,h.source,h.mechanic_name,h.product_name,h.reward_amount_paisa,h.scanned_at,h.paid_status FROM "+source+" h"+where+" ORDER BY h.scanned_at DESC,h.id DESC LIMIT ? OFFSET ?").bind(...args,limit,offset).all();
   return json({ok:true,rows:rows.results||[],total:total.total||0,limit,offset});
+ }
+ if(request.method==="PATCH"){
+  let body;try{body=await request.json()}catch{return json({ok:false,message:"Invalid JSON."},400)}
+  const id=Number(body.id),source=body.source,paid=body.paid;
+  if(!Number.isSafeInteger(id)||id<1||!["scan","archived"].includes(source)||typeof paid!=="boolean")return json({ok:false,message:"Invalid payment status request."},400);
+  const table=source==="scan"?"scans":"archived_scans";
+  const result=await env.DB.prepare("UPDATE "+table+" SET paid_status=? WHERE id=?").bind(paid?"paid":"unpaid",id).run();
+  if(!(result.meta?.changes||0))return json({ok:false,message:"Scan record not found."},404);
+  return json({ok:true,id,source,paid_status:paid?"paid":"unpaid"});
  }
  if(request.method==="DELETE"){
   let body;try{body=await request.json()}catch{return json({ok:false,message:"Invalid JSON."},400)}
