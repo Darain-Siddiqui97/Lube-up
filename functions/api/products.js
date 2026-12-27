@@ -6,6 +6,10 @@ export async function onRequest({request,env}){
  if(!authorized(request,env))return json({ok:false,message:"Unauthorized."},401);
  if(request.method==="GET"){
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS archived_scans (id INTEGER PRIMARY KEY, mechanic_name TEXT NOT NULL, product_name TEXT NOT NULL, reward_amount_paisa INTEGER NOT NULL, scanned_at TEXT NOT NULL)").run();
+  const archivedCols=await env.DB.prepare("PRAGMA table_info(archived_scans)").all();
+  if(!(archivedCols.results||[]).some(c=>c.name==="paid_status"))await env.DB.prepare("ALTER TABLE archived_scans ADD COLUMN paid_status TEXT NOT NULL DEFAULT 'unpaid' CHECK (paid_status IN ('unpaid','paid'))").run();
+  const scanCols=await env.DB.prepare("PRAGMA table_info(scans)").all();
+  if(!(scanCols.results||[]).some(c=>c.name==="paid_status"))await env.DB.prepare("ALTER TABLE scans ADD COLUMN paid_status TEXT NOT NULL DEFAULT 'unpaid' CHECK (paid_status IN ('unpaid','paid'))").run();
   const products=await env.DB.prepare("SELECT p.id,p.name,p.reward_amount_paisa,p.active,COUNT(q.id) AS total_qr,SUM(CASE WHEN q.status='scanned' THEN 1 ELSE 0 END) AS scanned_qr FROM products p LEFT JOIN qr_codes q ON q.product_id=p.id GROUP BY p.id ORDER BY p.id DESC").all();
   const stats=await env.DB.prepare("SELECT COUNT(*) AS total_scans,COALESCE(SUM(reward_amount_paisa),0) AS total_rewards FROM (SELECT reward_amount_paisa FROM scans UNION ALL SELECT reward_amount_paisa FROM archived_scans)").first();
   return json({ok:true,products:products.results||[],stats});
@@ -31,7 +35,7 @@ export async function onRequest({request,env}){
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS archived_scans (id INTEGER PRIMARY KEY, mechanic_name TEXT NOT NULL, product_name TEXT NOT NULL, reward_amount_paisa INTEGER NOT NULL, scanned_at TEXT NOT NULL)").run();
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS retired_qr_tokens (token TEXT PRIMARY KEY, retired_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')))").run();
   await env.DB.batch([
-   env.DB.prepare("INSERT OR IGNORE INTO archived_scans(id,mechanic_name,product_name,reward_amount_paisa,scanned_at) SELECT s.id,s.mechanic_name,?,s.reward_amount_paisa,s.scanned_at FROM scans s WHERE s.product_id=?").bind(product.name,id),
+   env.DB.prepare("INSERT OR IGNORE INTO archived_scans(id,mechanic_name,product_name,reward_amount_paisa,scanned_at,paid_status) SELECT s.id,s.mechanic_name,?,s.reward_amount_paisa,s.scanned_at,s.paid_status FROM scans s WHERE s.product_id=?").bind(product.name,id),
    env.DB.prepare("INSERT OR IGNORE INTO retired_qr_tokens(token) SELECT token FROM qr_codes WHERE product_id=?").bind(id),
    env.DB.prepare("DELETE FROM scans WHERE product_id=?").bind(id),
    env.DB.prepare("DELETE FROM qr_codes WHERE product_id=?").bind(id),
